@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: andyco-digital-store
+    runtime: static
+    buildCommand: echo "No build step required for the HTML prototype"
+    staticPublishPath: ./public
+    autoDeployTrigger: commit
