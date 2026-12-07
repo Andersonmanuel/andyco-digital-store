@@ -1,86 +1,54 @@
-# ANDYCO DIGITAL STORE — AI Commerce Platform
+# ANDYCO DIGITAL STORE — v0.3.1
 
-**Versión:** Prototype 0.2  
-**Fecha:** 6 de diciembre de 2026  
-**Tipo:** Prototipo web local, sin dependencias externas
+Plataforma SaaS de marketing para ecommerce físico. La aplicación web está publicada como Render Static Site desde la carpeta `public/` y la rama `main`.
 
-ANDYCO DIGITAL STORE es una plataforma SaaS + bot para ecommerce físico. Reúne evaluación de productos, generación de flyers y contenido, embudos de venta, automatizaciones y métricas. El modelo comercial previsto funciona mediante planes mensuales con límites de herramientas y créditos de uso.
+## Publicación
 
-## 1. Ejecutar el prototipo
+- Sitio: https://andyco-digital-store.onrender.com
+- GitHub: https://github.com/Andersonmanuel/andyco-digital-store
+- Render: https://dashboard.render.com/static/srv-dcag6rgu01pc73d21690
+- La rama `main` activa despliegue automático en Render.
 
-1. Descarga y descomprime `andyco-digital-store-mvp.zip`.
-2. Abre la carpeta `andyco-digital-store`.
-3. Haz doble clic en `index.html` para abrirlo en Chrome, Edge o Firefox.
-4. Pulsa **Cargar demo** para ver datos de muestra o registra un producto desde **Productos**.
-5. Abre **Planes y suscripción** para explorar los planes y simular un cambio de nivel.
+## Configuración requerida antes de habilitar cuentas de clientes
 
-No requiere Node.js, instalación de paquetes, cuenta ni claves de API para probarlo.
+1. Crear un proyecto Supabase.
+2. Ejecutar `docs/SUPABASE_SETUP.sql` en Supabase SQL Editor.
+3. Configurar en Supabase Auth el Site URL y Redirect URL con el dominio de Render.
+4. Completar `public/config.js` (y `config.js` para desarrollo local) con Project URL y la clave anon/publishable.
+5. No colocar `service_role`, claves de OpenAI, WhatsApp o Meta en el frontend.
+6. Publicar el cambio de configuración en GitHub; Render lo desplegará automáticamente.
 
-## 2. Funcionalidades operativas en el prototipo
+La interfaz queda bloqueada de forma segura hasta que Supabase esté configurado. No debe abrirse a clientes con valores ficticios.
 
-- Dashboard de resumen y catálogo de productos físicos.
-- Evaluación heurística de oportunidad y margen preliminar.
-- Generación de copy y composición visual de flyer con descarga PNG 1080 × 1080.
-- Embudo de seis pasos y simulación local de leads.
-- Registro manual de métricas: CTR, CPC, CPA, ROAS y ganancia estimada.
-- Reglas de automatización demostrativas.
-- Pantalla de planes Gratis, Emprende, Crecimiento y Business.
-- Selección de plan en modo demo y resumen de créditos/uso.
-- Persistencia local en `localStorage`.
+## Funciones de v0.3.1 después de configurar Supabase
 
-## 3. Planes y precios propuestos
+- Registro, inicio de sesión, cierre de sesión y recuperación de contraseña.
+- Espacio privado por usuario con persistencia en PostgreSQL y RLS.
+- Catálogo, evaluación preliminar de productos y límites por plan.
+- Generación de copy y flyer PNG por plantilla; historial y guardado.
+- Embudos de seis pasos y CRM de leads.
+- Métricas manuales con CTR, CPC, CPA, ROAS y rentabilidad.
+- Automatizaciones internas: tareas de seguimiento y alertas por bajo ROAS.
+- Vista de planes, créditos, historial y solicitudes de mejora.
 
-| Plan | Precio mensual | Créditos/ciclo | Productos | Tiendas | Usuarios |
-|---|---:|---:|---:|---:|---:|
-| Gratis | S/ 0 | 10 | 3 | 0 conectadas | 1 |
-| Emprende | S/ 29 | 100 | 20 | 1 | 1 |
-| Crecimiento | S/ 79 | 500 | 100 | 2 | 3 |
-| Business | S/ 149 | 1,500 | Sin límite definido* | 5 | 10 |
+## Funciones que todavía requieren integración adicional
 
-*Uso razonable sujeto a políticas y capacidad. Son precios iniciales de hipótesis comercial; ajustar tras medir costos de IA, pasarela de pagos, almacenamiento, soporte y conversión.*
+Generación externa de imágenes/IA y búsqueda de mercado en vivo, WhatsApp Cloud API, Meta Marketing API, workers programados, pagos recurrentes/webhooks, conectores de tiendas y gestión de equipos. Las solicitudes de mejora no cobran ni activan planes automáticamente.
 
-Los créditos deberán cubrir tareas costosas como análisis avanzado y generación de imágenes. Cada acción tendrá un costo en créditos visible antes de ejecutarse. Los créditos incluidos se reinician al inicio del ciclo y, en la propuesta inicial, no se acumulan.
-
-## 4. Límites importantes
-
-Este artefacto es un **prototipo funcional de frontend**, no un SaaS en producción. La pantalla de suscripciones actualiza el plan seleccionado en el almacenamiento local, pero no solicita tarjeta, no crea contratos de suscripción ni procesa cobros. Tampoco aplica todavía límites de plan en el servidor, porque no existe backend.
-
-No incluye usuarios, inicio de sesión, base de datos compartida, IA externa, investigación en vivo, WhatsApp real, Meta Ads, automatizaciones de fondo ni checkout. La generación creativa se basa en plantillas locales. Los datos de demostración son ficticios.
-
-## 5. Arquitectura objetivo
-
-- Frontend: React + TypeScript + Tailwind CSS.
-- Backend: Node.js + TypeScript + NestJS.
-- Datos: PostgreSQL/Supabase, Auth y Storage privado, RLS multi-tenant.
-- Procesamiento: Redis + BullMQ.
-- IA: adaptadores de proveedor de texto e imagen.
-- Canales: WhatsApp Business Platform, Meta Marketing API y conectores de ecommerce.
-- Billing: pasarela compatible con suscripciones recurrentes, checkout alojado y webhooks verificados.
-
-La fuente de verdad de suscripciones, créditos y entitlements será el backend. No confiar en el plan almacenado en el navegador. El detalle comercial y de créditos está en `docs/BILLING_MODEL.md`.
-
-## 6. Archivos incluidos
+## Estructura de publicación
 
 ```text
-andyco-digital-store/
-├── index.html
-├── README.md
-└── docs/
-    ├── TECHNICAL_SPEC.md
-    ├── DATABASE_SCHEMA.sql
-    ├── API_CONTRACT.md
-    ├── AUTOMATION_FLOWS.md
-    ├── ROADMAP.md
-    ├── BILLING_MODEL.md
-    └── BRAND_IDENTITY.md
+public/
+  index.html       # Cargador web de v0.3.1
+  config.js        # Configuración pública de Supabase
+  v031/
+    app-00.txt     # Fragmentos del frontend comprimido
+    ...
+    app-05.txt
 ```
 
-## 7. Próximo paso
+Los fragmentos se concatenan y descomprimen en el navegador; esto permite mantener la aplicación estática dentro de GitHub/Render sin añadir un runtime de backend en esta fase. El código fuente completo y la documentación de configuración se mantienen también en el paquete de distribución v0.3.1.
 
-Construir la fundación SaaS: autenticación, organizaciones, PostgreSQL, aislamiento por organización y autorización de planes desde el backend. Después implementar checkout y webhooks, antes de habilitar automatizaciones comerciales y gastos publicitarios reales.
+## Desarrollo local
 
-## 8. Publicar en GitHub y Render
-
-El repositorio incluye `render.yaml`, `public/index.html`, `.gitignore`, `publish-to-github.ps1` y `DEPLOY_GITHUB_RENDER.md`. Sigue esa guía para crear el repositorio en GitHub desde Windows y conectarlo como Static Site en Render.
-
-**Nota:** esta configuración publica solamente el prototipo estático. No representa todavía la plataforma SaaS completa ni procesa suscripciones reales.
+Sirve la carpeta `public/` con un servidor HTTP estático y abre la URL local. No abras `index.html` directamente como archivo, porque las rutas de configuración y los recursos requieren HTTP.
